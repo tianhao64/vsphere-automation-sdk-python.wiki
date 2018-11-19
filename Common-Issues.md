@@ -50,3 +50,18 @@ If you run python sdk samples, you can pass "--skipverification" cmd parameter.
 If you making API calls in python cli, you can disable cert verification on the session object:   
 `session = requests.session()`   
 `session.verify = False `
+
+## Unable to authenticate to API endpoint with correct credentials
+
+* Symptoms   
+Login using correct username/password failed with exception:   
+`com.vmware.vapi.std.errors_client.Unauthenticated:   `
+ `{messages : [LocalizableMessage(   `
+   `id='com.vmware.vapi.endpoint.method.authentication.required',   `
+   `default_message='Authentication required.', args=[])], data : None`
+
+* Cause   
+Used double quote for cmd parameters and didn't escape special chars in bash CLI. See [Bash manual](http://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html) 
+
+* Resolution   
+Use single quote for cmd parameter values. Or escape special chars such as "$" when using double quote. 
