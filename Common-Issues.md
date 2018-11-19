@@ -1,6 +1,6 @@
 ## Installation raises error "Could not find a version that satisfies the requirement..."
 
-* Symptoms**   
+* Symptoms  
 pip install cmd failed with error:   
 "No matching distribution found for vapi-client-bindings==1.x.0 (from -r requirements.txt..."
 
@@ -14,5 +14,19 @@ For Mac:
 For Windows:   
 `pip install --upgrade --force-reinstall -r requirements.txt --extra-index-url file:\\\C:\Users\strefethen\github\vsphere-automation-sdk-python\lib`
 
+## API invocation failed with error "com.vmware.vapi.std.errors_client.OperationNotFound..."
+
+* Symptoms  
+API call failed with exception:
+"com.vmware.vapi.std.errors_client.OperationNotFound:   
+{messages : [LocalizableMessage(id='vapi.method.input.invalid.interface',    
+default_message="Cannot find service 'X.X.X.X'.", args=['X.X.X.X'])], data : None}"
+
+* Cause   
+vCenter version is too old and doesn't support the API yet. 
+
+* Resolution   
+Only work with APIs that are supported by your vCenter. You can find the supported vCenter versions in the latest [On-Prem vCenter Python API doc](https://github.com/vmware/vsphere-automation-sdk-python#vsphere-api-documentation). For [vcenter_client module](https://vmware.github.io/vsphere-automation-sdk-python/vsphere/6.7.1/com.vmware.html#module-com.vmware.vcenter_client), you can see the API reference stated that "The module is available starting in vSphere 6.5.".    
+You can also find out what are the supported vSphere versions of each SDK sample in the general comment section. Such as: https://github.com/vmware/vsphere-automation-sdk-python/blob/master/samples/vsphere/vcenter/vm/list_vms.py#L18
 
 
