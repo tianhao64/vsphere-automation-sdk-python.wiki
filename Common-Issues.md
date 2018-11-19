@@ -29,4 +29,24 @@ vCenter version is too old and doesn't support the API yet.
 Only work with APIs that are supported by your vCenter. You can find the supported vCenter versions in the latest [On-Prem vCenter Python API doc](https://github.com/vmware/vsphere-automation-sdk-python#vsphere-api-documentation). For [vcenter_client module](https://vmware.github.io/vsphere-automation-sdk-python/vsphere/6.7.1/com.vmware.html#module-com.vmware.vcenter_client), you can see the API reference stated that "The module is available starting in vSphere 6.5.".    
 You can also find out what are the supported vSphere versions of each SDK sample in the general comment section. Such as: https://github.com/vmware/vsphere-automation-sdk-python/blob/master/samples/vsphere/vcenter/vm/list_vms.py#L18
 
+## Certificate verification failed when making API calls
 
+* Symptoms  
+Making API calls raise following exception:      
+`   
+...   
+RecursionError: maximum recursion depth exceeded while calling a Python object`   
+...   
+`OpenSSL.SSL.Error: [('SSL routines', 'tls_process_server_certificate', 'certificate verify failed')]`   
+...   
+`ssl.SSLError: ("bad handshake: Error([('SSL routines', 'tls_process_server_certificate', 'certificate verify failed')],)",)`   
+
+* Cause   
+vCenter server doesn't have a valid certificate configured.
+
+* Resolution   
+You can skip the certificate verification on the client side.   
+If you run python sdk samples, you can pass "--skipverification" cmd parameter.   
+If you making API calls in python cli, you can disable cert verification on the session object:   
+`session = requests.session()`   
+`session.verify = False `
